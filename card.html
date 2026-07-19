@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>سلة المشتريات</title>
-    <!-- تضمين تنسيقات المتجر -->
+    
     <link rel="stylesheet" href="./css/style.css">
-    <!-- استخدام Tailwind مباشرة عبر CDN للتأكد من عمل التنسيقات فوراً -->
+    
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-gray-50 font-sans min-h-screen text-gray-800">
 
-    <!-- الهيدر -->
+  
     <header class="bg-slate-800 text-white px-6 py-4 flex justify-between items-center shadow-md">
         <h1 class="text-xl md:text-2xl font-bold tracking-wide">متجرنا الإلكتروني</h1>
         <a href="index.html" class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-2 px-4 rounded-lg shadow transition duration-300 flex items-center gap-2">
@@ -19,16 +19,15 @@
         </a>
     </header>
 
-    <!-- المحتوى الرئيسي -->
+  
     <main class="max-w-4xl mx-auto px-4 py-10">
         <h2 class="text-2xl font-bold border-b-2 border-gray-200 pb-3 mb-8 text-gray-700">محتويات سلة الشراء 🛒</h2>
         
-        <!-- حاوية عناصر السلة الديناميكية -->
+       
         <div id="cart-container" class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-            <!-- سيتم توليد العناصر هنا بواسطة JavaScript -->
             <div id="cart-items" class="divide-y divide-gray-100"></div>
             
-            <!-- ملخص السلة وحساب الإجمالي -->
+           
             <div class="mt-8 pt-6 border-t-2 border-gray-150 flex flex-col sm:flex-row justify-between items-center gap-4">
                 <div class="text-xl font-bold text-gray-800">
                     الإجمالي الكلي: <span id="cart-total" class="text-teal-600">0</span> دولار
@@ -40,7 +39,7 @@
         </div>
     </main>
 
-    <!-- ربط ملف الجافاسكربت الخاص بالسلة -->
+   
     <script src="./js/cart.js"></script>
 </body>
 </html>

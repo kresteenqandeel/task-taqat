@@ -1,4 +1,3 @@
-// مصفوفة المنتجات (Array) - تم تعديل المسارات بإضافة النقطة (.images/) لتقرأ بشكل صحيح
 const products = [
     { id: "101", name: "سماعات لاسلكية عازلة للصوت", price: 150, image: "./images/image1.jpg" },
     { id: "102", name: "ساعة ذكية رياضية مقاومة للماء", price: 250, image: "./images/image2.jpg" },
@@ -7,9 +6,7 @@ const products = [
 ];
 const productsListContainer = document.getElementById('products-list');
 
-// عمل Loop لطباعة كروت المنتجات بتنسيق Tailwind
 products.forEach(product => {
-    // ⚠️ تم تعديل زر onclick ليمرر متغير الصورة كمعامل رابع: '${product.image}'
     const productHTML = `
         <div class="bg-white rounded-xl p-5 shadow-sm border border-gray-100 text-center flex flex-col justify-between hover:shadow-md transition duration-300">
             <img src="${product.image}" alt="${product.name}" class="w-full h-44 object-cover rounded-lg mb-4">
@@ -25,7 +22,7 @@ products.forEach(product => {
     productsListContainer.innerHTML += productHTML;
 });
 
-// دالة إضافة العناصر للـ Local Storage - تستقبل الآن الـ image أيضاً
+
 function addToCart(id, name, price, image) {
     const quantityInput = document.getElementById(`qty-${id}`);
     const quantity = parseInt(quantityInput.value);
@@ -36,7 +33,7 @@ function addToCart(id, name, price, image) {
     if (existingProduct) {
         existingProduct.quantity += quantity;
     } else {
-        // ⚠️ تم إضافة خاصية image هنا لحفظها في الـ LocalStorage بنجاح
+       
         cart.push({ id, name, price, image, quantity });
     }
 

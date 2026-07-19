@@ -1,16 +1,11 @@
-// استهداف عناصر الواجهة من صفحة HTML
 const cartItemsContainer = document.getElementById('cart-items');
 const cartTotalElement = document.getElementById('cart-total');
 
-// دالة عرض محتويات السلة وحساب الإجماليات
 function displayCart() {
-    // جلب البيانات من LocalStorage وتحويلها لمصفوفة كائنات، أو تعيين مصفوفة فارغة إذا كانت فارغة
     let cart = JSON.parse(localStorage.getItem('cart')) || [];
     
-    // تفريغ الحاوية قبل إعادة الطباعة لتجنب التكرار
     cartItemsContainer.innerHTML = '';
     
-    // التحقق مما إذا كانت السلة فارغة
     if (cart.length === 0) {
         cartItemsContainer.innerHTML = `
             <div class="text-center py-10 text-gray-500 font-medium">
@@ -23,7 +18,6 @@ function displayCart() {
     
     let totalSum = 0;
 
-    // المرور على عناصر السلة لبناء الصفوف وحساب المجموع الكلي
     cart.forEach(item => {
         const itemTotal = item.price * item.quantity;
         totalSum += itemTotal;
@@ -46,25 +40,20 @@ function displayCart() {
         cartItemsContainer.innerHTML += itemHTML;
     });
 
-    // تحديث النص الخاص بالإجمالي الكلي في الصفحة
+    
     cartTotalElement.innerText = totalSum;
 }
 
-// دالة حذف منتج معين بالاعتماد على الـ ID الخاص به
 function removeFromCart(id) {
     let cart = JSON.parse(localStorage.getItem('cart')) || [];
     
-    // فلترة المصفوفة لاستثناء العنصر المراد حذفه
     cart = cart.filter(item => item.id !== id);
     
-    // حفظ التعديلات الجديدة في LocalStorage
     localStorage.setItem('cart', JSON.stringify(cart));
     
-    // إعادة تحديث الواجهة مباشرة
     displayCart();
 }
 
-// دالة مسح وتفريغ السلة بالكامل
 function clearCart() {
     if (confirm("هل أنت متأكد من رغبتك في تفريغ السلة بالكامل؟")) {
         localStorage.removeItem('cart');
@@ -72,5 +61,4 @@ function clearCart() {
     }
 }
 
-// تشغيل الدالة فور تحميل الصفحة لعرض العناصر المخزنة مباشرة
 document.addEventListener('DOMContentLoaded', displayCart);
